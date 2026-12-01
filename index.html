@@ -397,6 +397,138 @@ body.fx-hit{animation:fxHit .36s 1}
 @keyframes fxMistDrip{to{height:var(--l)}}
 @keyframes fxMistOut{0%,64%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion: reduce){ .fx-mist canvas{animation:fxIn .4s .1s forwards} .fx-mist .film{animation:fxMistFilm 4.2s .1s forwards} }
+/* The Boogeyman (Nov 23): red glow and heartbeat, the clock (drop, tick, ring, rear back, lunge), the smash (flash, cracks,
+   flying parts), then the eyes and the mouth (jaw opens, chomps, shuts) and the worms (drawn by eggs.js every frame). */
+.fx-boogey{overflow:hidden;animation:fxBgOut 6.4s both}
+@keyframes fxBgOut{0%,88%{opacity:1}100%{opacity:0}}
+.fx-boogey .glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(125,0,0,.66),rgba(55,0,0,.9) 60%,rgba(8,0,0,.98));animation:fxIn .9s ease-out both;opacity:0}
+.fx-boogey .glow::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,30,30,.35),rgba(255,0,0,0) 70%);opacity:0;animation:fxBgThump .9s .1s 3}
+@keyframes fxBgThump{0%{opacity:0}8%{opacity:1}22%{opacity:.15}32%{opacity:.8}55%,100%{opacity:0}}
+.fx-boogey .stage{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fx-boogey .clock{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 30px rgba(0,0,0,.7)) drop-shadow(0 0 26px rgba(255,0,0,.4));opacity:0;
+  animation:fxBgDrop .5s cubic-bezier(.3,1.35,.55,1) .7s forwards}
+@keyframes fxBgDrop{0%{opacity:1;transform:translate(-50%,-170%) rotate(-18deg) scale(.8)}100%{opacity:1;transform:translate(-50%,-50%) rotate(0) scale(1)}}
+.fx-boogey .clock svg{width:100%;height:100%;overflow:visible}
+.fx-boogey .clock text{font:800 14px/1 var(--f-display),Impact,sans-serif;text-anchor:middle;fill:#1A1A1A}
+.fx-boogey .ck,.fx-boogey .hand{transform-box:view-box;transform-origin:100px 128px}
+.fx-boogey .hammer{transform-box:view-box;transform-origin:100px 54px}
+.fx-boogey .hand.hr{transform:rotate(-1deg)}
+.fx-boogey .hand.mn{transform:rotate(-12deg);transition:transform .1s cubic-bezier(.3,2,.5,1)}
+.fx-boogey .hand.sc{animation:fxBgTick .75s steps(5) 1.15s both}
+@keyframes fxBgTick{from{transform:rotate(-30deg)}to{transform:rotate(0)}}
+.fx-boogey .clock.ring .hand.mn{transform:rotate(0)}
+.fx-boogey .clock.ring .ck{animation:fxBgRing .07s linear infinite}
+.fx-boogey .clock.ring .hammer{animation:fxBgHammer .045s linear infinite alternate}
+@keyframes fxBgRing{0%,100%{transform:rotate(-4deg) translate(-2px,0)}50%{transform:rotate(4deg) translate(2px,-2px)}}
+@keyframes fxBgHammer{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.fx-boogey .clock.rear{animation:none;opacity:1;transform:translate(-50%,-58%) rotate(-14deg) scale(.8);transition:transform .14s ease-out}
+.fx-boogey .clock.lunge{transform:translate(-50%,-50%) rotate(8deg) scale(2.4);transition:transform .12s cubic-bezier(.6,0,1,.6)}
+.fx-boogey .flash{position:absolute;inset:0;background:#FFF;animation:fxBgFlash .3s ease-out forwards}
+@keyframes fxBgFlash{from{opacity:.85}to{opacity:0}}
+.fx-boogey .frag{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);animation:fxBgFrag var(--d) forwards}
+.fx-boogey .frag svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+@keyframes fxBgFrag{
+  0%{transform:translate(0,0) rotate(0) scale(.6);animation-timing-function:cubic-bezier(.15,.7,.4,1)}
+  35%{transform:translate(var(--x1),var(--y1)) rotate(var(--r1)) scale(1.2);animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  85%{opacity:.9}
+  100%{transform:translate(var(--x2),var(--y2)) rotate(var(--r2)) scale(1);opacity:0}}
+.fx-boogey .cracks path{fill:none;stroke:rgba(255,255,255,.9);stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:fxBgCrack .32s ease-out forwards}
+.fx-boogey .cracks .sh{stroke:rgba(0,0,0,.55);stroke-width:3.4}
+@keyframes fxBgCrack{to{stroke-dashoffset:0}}
+.fx-boogey .lid{transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(0);transition:transform .22s ease-out}
+.fx-boogey .eyes.open .lid{transform:scaleY(1)}
+.fx-boogey .eyes.open.blink .lid{transform:scaleY(.06);transition-duration:.07s}
+.fx-boogey .jaw{transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(.04);opacity:0;transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .1s}
+.fx-boogey .jaw.open{transform:scaleY(1);opacity:1}
+.fx-boogey .jaw.open.chomp{transform:scaleY(.12);transition:transform .07s ease-in}
+.fx-boogey .teeth path{fill:#E8DDB2;stroke:#5C4A1E;stroke-width:1.5;stroke-linejoin:round}
+.fx-boogey .worms path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fx-boogey .worms .bd,.fx-boogey .worms .t1,.fx-boogey .worms .t2{stroke:#C47A7A}
+.fx-boogey .worms .rg{stroke:#8A4A4E;stroke-linecap:butt;opacity:.75}
+.fx-boogey .worms .cl{stroke:#DA9297}
+.fx-boogey .worms .hl{stroke:#F7C6C8;opacity:.55}
+.fx-boogey.calm{animation:fxBgOut 3.2s both}
+.fx-boogey.calm .glow::after{animation:none}
+.fx-boogey.calm .clock{animation:fxIn .4s .2s forwards;transform:translate(-50%,-50%)}
+.fx-boogey.calm .lid{transition:none}
+
+/* Spirit Squad (Nov 26): the 📣 shout over the top (each member), and the pom pom finale (all five). */
+.fx-shout{display:grid;place-items:center;animation:fxShOut 1.9s both}
+.fx-squad .fx-shout{position:absolute;inset:0;animation-duration:2.2s}
+@keyframes fxShOut{0%,78%{opacity:1}100%{opacity:0}}
+.fx-shout .sh{display:flex;align-items:center;gap:.08em;margin-top:24vh;transform:rotate(-8deg);font-size:min(14vw,6.5rem);line-height:1}
+.fx-shout .mega,.fx-squad .mega{display:inline-block;line-height:1}
+.fx-shout .mega{font-size:1.3em;filter:drop-shadow(0 .06em .12em rgba(0,0,0,.4));animation:fxShMega .35s cubic-bezier(.3,1.6,.5,1) both,fxShRattle .08s .35s 8 alternate}
+.mega i{display:inline-block;font-style:normal}.mega i.flip{transform:scaleX(-1)}
+.fx-shout .word{font-family:var(--f-display),Impact,sans-serif;font-weight:900;color:#FFFFFF;text-transform:uppercase;letter-spacing:.02em;
+  -webkit-text-stroke:.035em #0B6E30;paint-order:stroke fill;text-shadow:0 .06em 0 #0B6E30,0 .14em .3em rgba(0,0,0,.4);transform-origin:0 50%;
+  animation:fxShWord .42s .2s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes fxShMega{from{transform:translateX(-35vw) rotate(-35deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes fxShRattle{from{transform:rotate(-7deg) scale(1.04)}to{transform:rotate(5deg) scale(.98)}}
+@keyframes fxShWord{from{transform:scale(.08,.4);opacity:0}to{transform:none;opacity:1}}
+.fx-squad{overflow:hidden;animation:fxSqOut 4.8s both}
+@keyframes fxSqOut{0%,86%{opacity:1}100%{opacity:0}}
+.fx-squad .pom{position:absolute;bottom:calc(var(--s) * -.18);width:var(--s);height:calc(var(--s) * 1.35);margin-left:calc(var(--s) / -2);transform:translateY(120%);
+  animation:fxPomUp .5s cubic-bezier(.3,1.45,.5,1) var(--d) forwards}
+.fx-squad .pom .shk{width:100%;height:100%;transform-origin:50% 95%;animation:fxPomShake var(--sd) ease-in-out calc(var(--d) + .45s) 10 alternate}
+.fx-squad .pom svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+@keyframes fxPomUp{to{transform:none}}
+@keyframes fxPomShake{from{transform:rotate(-16deg) scale(1.02)}to{transform:rotate(16deg) scale(.96)}}
+.fx-squad .pom.toss{bottom:-30vmin;transform:none;animation:fxPomToss 1.5s cubic-bezier(.2,.6,.4,1) var(--d) both}
+@keyframes fxPomToss{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(var(--h)) rotate(calc(var(--r) / 2))}100%{transform:translateY(0) rotate(var(--r))}}
+.fx-squad .pop{position:absolute;font-size:var(--z);transform:translate(-50%,-50%) rotate(var(--t)) scale(0);animation:fxMegaPop .35s cubic-bezier(.3,1.7,.5,1) var(--d) forwards}
+.fx-squad .pop .mega{animation:fxShRattle .09s calc(var(--d) + .35s) 10 alternate}
+@keyframes fxMegaPop{to{transform:translate(-50%,-50%) rotate(var(--t)) scale(1)}}
+.fx-squad .str{position:absolute;top:-4vh;width:9px;height:22px;border-radius:2px;box-shadow:0 0 0 1px rgba(11,94,44,.25);opacity:0;
+  animation:fxStrFall var(--f) cubic-bezier(.3,.2,.7,1) var(--d) forwards}
+@keyframes fxStrFall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:1;transform:translate(var(--x),110vh) rotate(var(--r))}}
+.fx-squad.calm .pom,.fx-squad.calm .pop{animation:fxIn .4s 1s both;transform:none}
+.fx-squad.calm .pop{transform:translate(-50%,-50%) rotate(var(--t))}
+.fx-squad.calm .pom .shk,.fx-squad.calm .pop .mega,.fx-squad.calm .pom.toss{animation:none}
+.fx-squad.calm .pom.toss{display:none}
+@media (prefers-reduced-motion: reduce){ .fx-shout .mega,.fx-shout .word{animation:fxIn .3s both} }
+/* Too Cool (Nov 27): lights down, three spotlights, then a dance floor. --b is one beat. */
+.fx-toocool{overflow:hidden;--b:.45s;transition:opacity .5s}
+.fx-toocool.out{opacity:0}
+.fx-toocool > i,.fx-toocool .party > i,.fx-toocool .dots{position:absolute;display:block}
+.fx-toocool .dim{inset:0;background:#04040A;opacity:0;animation:fxTcDim .5s forwards}
+@keyframes fxTcDim{to{opacity:.96}}
+.fx-toocool .spot{top:0;width:var(--w);margin-left:calc(var(--w) / -2);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);
+  background:linear-gradient(to bottom, rgba(255,250,230,.03), rgba(255,250,230,.2));opacity:0;animation:fxIn .01s var(--on) forwards}
+.fx-toocool .pool{width:var(--w);height:calc(var(--w) * .22);margin:calc(var(--w) * -.11) 0 0 calc(var(--w) / -2);border-radius:50%;
+  background:radial-gradient(closest-side, rgba(255,250,230,.38), rgba(255,250,230,0));opacity:0;animation:fxIn .01s var(--on) forwards}
+.fx-toocool .dude{position:absolute;width:var(--s);height:calc(var(--s) * 1.0833);margin:calc(var(--s) * -.54) 0 0 calc(var(--s) / -2);perspective:700px;
+  opacity:0;filter:brightness(.82);animation:fxIn .01s var(--on) forwards}
+.fx-toocool .mv{position:absolute;inset:0;transform-origin:50% 100%}
+.fx-toocool .hd svg{display:block;width:100%;height:auto;overflow:visible}
+.fx-toocool .hand{position:absolute;left:50%;top:65%;width:calc(var(--s) * .26);height:calc(var(--s) * .26);margin:calc(var(--s) * -.13) 0 0 calc(var(--s) * -.13)}
+.fx-toocool .hand.l{transform:translate(calc(var(--s) * -.46),calc(var(--s) * .4))}
+.fx-toocool .hand.r{transform:translate(calc(var(--s) * .46),calc(var(--s) * .4))}
+.fx-toocool .hand svg{display:block;width:100%;height:100%;overflow:visible}
+.fx-toocool .party{position:absolute;inset:0;visibility:hidden}
+.fx-toocool.on .party{visibility:visible}
+.fx-toocool.on .spot,.fx-toocool.on .pool{display:none}
+.fx-toocool.on .dude{filter:drop-shadow(0 0 calc(var(--s) * .08) rgba(255,255,255,.35))}
+.fx-toocool .room{inset:0;opacity:.9;background:#1D0638}
+.fx-toocool.on .room{animation:fxTcRoom calc(var(--b) * 4) steps(1) infinite}
+@keyframes fxTcRoom{0%{background:#2A0750}25%{background:#06195A}50%{background:#4A0742}75%{background:#043A47}}
+.fx-toocool .beam{top:-3vh;width:var(--w);height:125vh;margin-left:calc(var(--w) / -2);transform-origin:50% 0;mix-blend-mode:screen;
+  clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);background:linear-gradient(to bottom, var(--c), transparent 80%);opacity:.5;
+  transform:rotate(calc(var(--a) * 22deg))}
+.fx-toocool.on .beam{animation:fxTcBeam calc(var(--b) * 4) ease-in-out var(--d) infinite alternate}
+@keyframes fxTcBeam{from{transform:rotate(calc(var(--a) * -32deg))}to{transform:rotate(calc(var(--a) * 32deg))}}
+.fx-toocool .dots{inset:0;width:100%}
+.fx-toocool.on .dots{animation:fxTcDrift 7s linear both}
+@keyframes fxTcDrift{to{transform:translateX(-28%)}}
+.fx-toocool .dots b{position:absolute;width:var(--z);height:var(--z);border-radius:50%;background:var(--c);box-shadow:0 0 calc(var(--z) * 1.6) var(--c);opacity:.85}
+.fx-toocool.on .dots b{animation:fxTcTwinkle calc(var(--b) * 2) steps(1) var(--t) infinite}
+@keyframes fxTcTwinkle{50%{opacity:.25}}
+.fx-toocool .floor{left:-10%;right:-10%;bottom:-12vh;height:40vh;border-radius:50%;background:radial-gradient(closest-side, rgba(255,60,200,.45), transparent)}
+.fx-toocool.on .floor{animation:fxTcFloor calc(var(--b) * 4) steps(1) infinite}
+@keyframes fxTcFloor{0%{background:radial-gradient(closest-side, rgba(255,60,200,.45), transparent)}25%{background:radial-gradient(closest-side, rgba(40,220,255,.42), transparent)}
+  50%{background:radial-gradient(closest-side, rgba(255,230,60,.4), transparent)}75%{background:radial-gradient(closest-side, rgba(80,255,110,.4), transparent)}}
+.fx-toocool.calm .dim{animation-duration:.01s}
+.fx-toocool.calm .beam,.fx-toocool.calm .room,.fx-toocool.calm .floor{animation:none !important}
 </style>
 
 <style>
@@ -482,6 +614,30 @@ body.fx-hit{animation:fxHit .36s 1}
   --plate-shine:rgba(255,255,255,.12); --plate-pip:rgba(31,163,74,.55); --near-pip:#FFFFFF;
   --focus:#1FA34A; --shadow:rgba(0,0,0,.6); --accent:#D7262E; --on-accent:#FFFFFF; --toast-hi:#E8B923; color-scheme:dark;
 }
+:root[data-egg="hart"]{                                                     /* The Hart Foundation (Nov 23): mostly black, pink highlights */
+  --canvas:#0B0B0B; --panel:#181818; --ink:#F7F2F5; --muted:#B9A9B2; --line:#FF3D9A; --well:#282828;
+  --bar:#000000; --bar-ink:#FF3D9A; --bar-muted:#FF8AC4; --bar-line:#FF3D9A;
+  --rope-r:#FF3D9A; --rope-w:#000000; --rope-b:#FF3D9A;
+  --plate-a:#3A3A3A; --plate-b:#121212; --plate-c:#000000; --plate-edge:#FF3D9A; --plate-ink:#FF3D9A;
+  --plate-shine:rgba(255,255,255,.12); --plate-pip:rgba(255,61,154,.55); --near-pip:#FFFFFF;
+  --focus:#FF3D9A; --shadow:rgba(0,0,0,.6); --accent:#FF3D9A; --on-accent:#000000; --toast-hi:#FF3D9A; color-scheme:dark;
+}
+:root[data-egg="nexus"]{                                                    /* Wear the Armband (Nov 23): Nexus black and yellow */
+  --canvas:#0B0B0B; --panel:#181818; --ink:#F5F3EA; --muted:#B8B29A; --line:#FFD000; --well:#282828;
+  --bar:#000000; --bar-ink:#FFD000; --bar-muted:#E6C64A; --bar-line:#FFD000;
+  --rope-r:#FFD000; --rope-w:#000000; --rope-b:#FFD000;
+  --plate-a:#3A3A3A; --plate-b:#121212; --plate-c:#000000; --plate-edge:#FFD000; --plate-ink:#FFD000;
+  --plate-shine:rgba(255,255,255,.12); --plate-pip:rgba(255,208,0,.55); --near-pip:#FFFFFF;
+  --focus:#FFD000; --shadow:rgba(0,0,0,.6); --accent:#FFD000; --on-accent:#000000; --toast-hi:#FFD000; color-scheme:dark;
+}
+:root[data-egg="spirit"]{                                                   /* Pep Rally (Nov 26): Spirit Squad, mostly green, white highlights */
+  --canvas:#14A84B; --panel:#0F8E3E; --ink:#FFFFFF; --muted:#D3F2DD; --line:#FFFFFF; --well:#0B7A35;
+  --bar:#0B5E2C; --bar-ink:#FFFFFF; --bar-muted:#BDEBCB; --bar-line:#FFFFFF;
+  --rope-r:#FFFFFF; --rope-w:#0B5E2C; --rope-b:#FFFFFF;
+  --plate-a:#3CC56B; --plate-b:#14A84B; --plate-c:#0B5E2C; --plate-edge:#FFFFFF; --plate-ink:#FFFFFF;
+  --plate-shine:rgba(255,255,255,.2); --plate-pip:rgba(255,255,255,.55); --near-pip:#FFFFFF;
+  --focus:#FFFFFF; --shadow:rgba(0,40,15,.45); --accent:#FFFFFF; --on-accent:#0B6E30; --toast-hi:#7CF0A2; color-scheme:dark;
+}
 :root[data-egg="newyear"]{
   --canvas:#0B0B14; --panel:#17172A; --ink:#F4F1E6; --muted:#B9B4A0; --line:#4A4330; --well:#24243A;
   --bar:#000000; --bar-ink:#F2D16B; --bar-muted:#C9C9D6; --bar-line:#D4AF37;
@@ -555,6 +711,9 @@ body.fx-hit{animation:fxHit .36s 1}
 :root[data-game="cah"]:not([data-egg]),:root[data-egg="createahoss"]{--accent:#7809A4;--on-accent:#FFFFFF;--rope-r:#9B30D0;--focus:#7809A4;--toast-hi:#C77DF0;--gold:#7809A4;--gold-ink:#FFFFFF;--accent-soft:color-mix(in srgb, #7809A4 16%, transparent)}
 @media (prefers-color-scheme: dark){ :root[data-game="cah"]:not([data-egg]):not([data-theme="light"]),:root[data-egg="createahoss"]:not([data-theme="light"]){--accent:#B45CE8;--on-accent:#0E0F12;--rope-r:#B45CE8;--focus:#C77DF0;--toast-hi:#7809A4;--gold:#B45CE8;--gold-ink:#0E0F12;--accent-soft:color-mix(in srgb, #B45CE8 16%, transparent)} }
 :root[data-game="cah"][data-theme="dark"]:not([data-egg]),:root[data-egg="createahoss"][data-theme="dark"]{--accent:#B45CE8;--on-accent:#0E0F12;--rope-r:#B45CE8;--focus:#C77DF0;--toast-hi:#7809A4;--gold:#B45CE8;--gold-ink:#0E0F12;--accent-soft:color-mix(in srgb, #B45CE8 16%, transparent)}
+:root[data-game="um"]:not([data-egg]),:root[data-egg="unmasked"]{--accent:#12800C;--on-accent:#FFFFFF;--rope-r:#16C40A;--focus:#12800C;--toast-hi:#3EDB32;--gold:#12800C;--gold-ink:#FFFFFF;--accent-soft:color-mix(in srgb, #12800C 16%, transparent)}
+@media (prefers-color-scheme: dark){ :root[data-game="um"]:not([data-egg]):not([data-theme="light"]),:root[data-egg="unmasked"]:not([data-theme="light"]){--accent:#3EDB32;--on-accent:#0E0F12;--rope-r:#16C40A;--focus:#6BE860;--toast-hi:#12800C;--gold:#3EDB32;--gold-ink:#0E0F12;--accent-soft:color-mix(in srgb, #3EDB32 16%, transparent)} }
+:root[data-game="um"][data-theme="dark"]:not([data-egg]),:root[data-egg="unmasked"][data-theme="dark"]{--accent:#3EDB32;--on-accent:#0E0F12;--rope-r:#16C40A;--focus:#6BE860;--toast-hi:#12800C;--gold:#3EDB32;--gold-ink:#0E0F12;--accent-soft:color-mix(in srgb, #3EDB32 16%, transparent)}
 :root[data-egg]{--gold:var(--accent);--gold-ink:var(--on-accent);--accent-soft:color-mix(in srgb, var(--accent) 22%, var(--panel))}
 
 /* Header buttons that open the sheet (pages that don't already style a .statbtn) */
@@ -710,7 +869,7 @@ html.hs-open{overflow:hidden}
      HOSS.open(view)        open the sheet: "stats", "ach", "eggs" or "unlocks"
    Any element with data-hoss="stats|ach|eggs|unlocks" opens the sheet on that view. */
 (function(){
-const CFG = {"game": "tr", "launch": {"tr": "2026-11-19", "rr": "2026-11-19", "bb": "2026-11-19", "cah": "2026-11-19"}, "tip": "https://buymeacoffee.com/houseofhoss", "fb": {"post": "https://docs.google.com/forms/d/e/1FAIpQLScxIRY-z0ewbWReV9wCH5vi8oXLf5incJ8YezwCiZaaAxRa0g/formResponse", "game": "entry.198049826", "stars": "entry.1176867423", "comment": "entry.1963543314"}};
+const CFG = {"game": "tr", "launch": {"tr": "2026-11-19", "rr": "2026-11-19", "bb": "2026-11-19", "cah": "2026-11-19", "um": "2026-12-02"}, "tip": "https://buymeacoffee.com/houseofhoss", "fb": {"post": "https://docs.google.com/forms/d/e/1FAIpQLScxIRY-z0ewbWReV9wCH5vi8oXLf5incJ8YezwCiZaaAxRa0g/formResponse", "game": "entry.198049826", "stars": "entry.1176867423", "comment": "entry.1963543314"}};
 const store = {
   get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -758,6 +917,14 @@ const GAMES = [
     {id: "three",   g: "3",  title: "Hoss Factory",              desc: "Build 3 daily Hosses in a row."},
     {id: "iron",    g: "7",  title: "Iron Hoss",                 desc: "Build 7 daily Hosses in a row."},
     {id: "vet",     g: "25", title: "Mad Scientist",             desc: "Build 25 Hosses."}]},
+  {id: "um", name: "Unmasked", url: "/unmasked/", logo: "/logo-unmasked.svg", ach: [     // Dec 1; names are Claude's picks, Pete may rename
+    {id: "first",  g: "★",  title: "Unmasked",          desc: "Name your first wrestler."},
+    {id: "one",    g: "1",  title: "Clean Break",       desc: "Get it on the first clue."},
+    {id: "five",   g: "5",  title: "Beat the Count",    desc: "Get it on your last guess."},
+    {id: "noskip", g: "✓",  title: "No Peeking",        desc: "Win without skipping a clue."},
+    {id: "three",  g: "3",  title: "Three Count",       desc: "Win 3 dailies in a row."},
+    {id: "iron",   g: "7",  title: "Iron Man",          desc: "Win 7 dailies in a row."},
+    {id: "vet",    g: "25", title: "Career Historian",  desc: "Win 25 Unmasked dailies."}]},
 ];
 const GAME = Object.fromEntries(GAMES.map(g => [g.id, g]));
 
@@ -787,9 +954,14 @@ const EGGS = [
   {id: "apple",    title: "An Apple a Day"},
   {id: "roaddogg", title: "Oh, You Didn't Know?"},
   {id: "mist",     title: "Poison Mist"},                 // Tajiri or The Great Muta, either one
+  {id: "boogeyman", title: "Comin' to Get Ya"},
   {id: "dx",       title: "DX Army",   set: 6},       // stables (site/eggs.js SETS): find every member, progress in hoh-sets
   {id: "nwo",      title: "Too Sweet", set: 4},
   {id: "nation",   title: "We Are the Nation", set: 6},
+  {id: "hart",     title: "The Hart Foundation", set: 5},
+  {id: "nexus",    title: "Wear the Armband", set: 7},
+  {id: "spirit",   title: "Pep Rally", set: 5},
+  {id: "toocool",  title: "Dance Break", set: 3},      // Too Cool: Scotty 2 Hotty, Rikishi, Grandmaster Sexay (Nov 27)
 ];
 
 /* ---- Holidays (Nov 15). Solve any puzzle on the day (win a Title Run or a Roydle Rumble, book a full card, finish a Hoss;
@@ -816,12 +988,16 @@ const SKINS = [
   {id: "roydle",      name: "Roydle Rumble",  by: "win:rr",   note: "Roydle red on every page.",          lock: "Win your first Roydle Rumble.", sw: ["#BDC1C6", "#2F353C", "#E8372D"]},
   {id: "blindbooker", name: "Blind Booker",   by: "win:bb",   note: "Blind Booker blue on every page.",   lock: "Book your first full card.",    sw: ["#BDC1C6", "#2F353C", "#0086D4"]},
   {id: "createahoss", name: "Create-A-Hoss",  by: "win:cah",  note: "Create-A-Hoss purple on every page.", lock: "Finish your first Hoss.",      sw: ["#BDC1C6", "#2F353C", "#9B30D0"]},
+  {id: "unmasked",    name: "Unmasked",       by: "win:um",   note: "Unmasked green on every page.",      lock: "Win your first Unmasked.",      sw: ["#BDC1C6", "#2F353C", "#16C40A"]},
   {id: "taz",      name: "Taz",                by: "taz",      note: "Orange and black.",                        sw: ["#F07A1A", "#0B0B0B", "#FF9B4A"]},
   {id: "deadlock", name: "Deadlock",           by: "deadlock", note: "Orange, black and white. No stretching.",  sw: ["#F26A1B", "#0B0B0B", "#FFFFFF"]},
   {id: "nacho",    name: "Nacho Libre",        by: "nacho",    note: "Blue and red.",                            sw: ["#5B8DEF", "#C8102E", "#FFFFFF"]},
   {id: "dx",       name: "DX",                 by: "dx",       note: "Black and green. Suck it.",                sw: ["#0B0B0B", "#39FF14", "#FFFFFF"]},
   {id: "nwo",      name: "nWo",                by: "nwo",      note: "Black and white. 4 Life.",                 sw: ["#0B0B0B", "#FFFFFF", "#8A8A8A"]},
   {id: "nation",   name: "Nation of Domination", by: "nation", note: "Pan-African: black, with red, green and gold.", sw: ["#0B0B0B", "#D7262E", "#1FA34A"]},
+  {id: "hart",     name: "Hart Foundation",    by: "hart",     note: "Black and pink.",                          sw: ["#0B0B0B", "#FF3D9A", "#FFFFFF"]},
+  {id: "nexus",    name: "Nexus",              by: "nexus",    note: "Black and yellow.",                        sw: ["#0B0B0B", "#FFD000", "#FFFFFF"]},
+  {id: "spirit",   name: "Spirit Squad",       by: "spirit",   note: "Green and white. Rah rah.",                sw: ["#14A84B", "#FFFFFF", "#0B5E2C"]},
   {id: "angle",    name: "Kurt Angle",         by: "angle",    note: "Red, white and blue.",                     sw: ["#F3F5FA", "#0B1F4D", "#C8102E"]},
   {id: "newday",   name: "The New Day",        by: "newday",   note: "Blue, pink and white.",                    sw: ["#8EC8F2", "#E8418B", "#FFFFFF"]},
   {id: "dibiase",  name: "Million Dollar Man", by: "dibiase",  note: "Green and gold.",                          sw: ["#CFE3C4", "#14432A", "#D4AF37"]},
@@ -942,6 +1118,15 @@ function cahStats(){
         `<li><span>${label}</span><span class="bar" style="width:${Math.max(9, bands[i] / max * 100)}%">${bands[i]}</span></li>`).join("") + `</ol>`
     + `<p class="hs-fine">${st.hosses} Hoss${st.hosses === 1 ? "" : "es"} built in all, free play included. Top OVR and the chart count every finished Hoss.</p>`;
 }
+// Unmasked (Dec 1): um-stats is {played, wins, streak, best, last, dist[5]}; last = the last daily day number played
+function umStats(){
+  const st = Object.assign({played: 0, wins: 0, streak: 0, best: 0, last: 0, dist: [0, 0, 0, 0, 0]}, store.get("um-stats") || {});
+  const n = dayNo(CFG.launch.um), streak = st.last >= n - 1 && st.last <= n + 1 ? st.streak : 0, max = Math.max(1, ...st.dist);
+  return `<div class="hs-nums"><div><b>${st.played}</b><span>Played</span></div><div><b>${st.played ? Math.round(st.wins / st.played * 100) : 0}</b><span>Win %</span></div>`
+    + `<div><b>${streak}</b><span>Streak</span></div><div><b>${st.best}</b><span>Best streak</span></div></div>`
+    + `<ol class="hs-dist" aria-label="Guesses">` + st.dist.map((v, i) =>
+        `<li><span>${i + 1}</span><span class="bar" style="width:${Math.max(9, v / max * 100)}%">${v}</span></li>`).join("") + `</ol>`;
+}
 // Section heading with the game's logo on a dark plate (logos live in the homepage repo: /logo-<game>.svg)
 const logoHead = (id, right) => `<h3 class="hs-lhead"><img class="hs-logo lg-${id}" src="${GAME[id].logo}" alt="${esc(GAME[id].name)}">`
   + (right ? `<span>${right}</span>` : "") + `</h3>`;
@@ -951,8 +1136,9 @@ function statsHTML(only){
     rr: () => logoHead("rr") + modeRows("rr", [["m", "Men's"], ["w", "Women's"]], CFG.launch.rr),
     bb: () => logoHead("bb") + bbStats(),
     cah: () => logoHead("cah") + cahStats(),
+    um: () => logoHead("um") + umStats(),
   };
-  const ids = only ? [only] : ["tr", "rr", "bb", "cah"];
+  const ids = only ? [only] : ["tr", "rr", "bb", "cah", "um"];
   return ids.map(id => `<section class="hs-sec">${parts[id]()}</section>`).join("")
     + `<p class="hs-fine">Daily games only, except where noted. Everything is saved in this browser, so a new device starts fresh.</p>`;
 }
@@ -971,7 +1157,7 @@ function achHTML(){
     return `<section class="hs-sec">${logoHead(g.id, `${n} of ${g.ach.length}`)}<ul class="hs-roster">${g.ach.map((a, i) => card(a, i, f[a.id], false)).join("")}</ul></section>`; }).join("")
     + `<section class="hs-sec"><h3 class="hs-dh"><span>Holidays</span><span>${n} of ${HOLIDAYS.length}</span></h3><ul class="hs-roster">`
     + HOLIDAYS.map((h, i) => card({g: h.g, title: h.title, desc: `Solve any puzzle on ${h.day}.`}, i, f[h.id], false)).join("")
-    + `</ul><p class="hs-fine">Win a Title Run or a Roydle Rumble, book a full card or finish a Hoss on the day, daily or free play. Each one unlocks that holiday's color scheme for good.</p></section>`;
+    + `</ul><p class="hs-fine">Win a Title Run, a Roydle Rumble or an Unmasked, book a full card or finish a Hoss on the day, daily or free play. Each one unlocks that holiday's color scheme for good.</p></section>`;
 }
 function eggsHTML(){
   const f = eggsFound(), n = EGGS.filter(a => f[a.id]).length;
@@ -990,7 +1176,7 @@ function unlocksHTML(){
 }
 
 /* ---- The sheet: a full-screen page over the site. X, Esc or the back button closes it. */
-const STATS_HERE = !CFG.game || CFG.game === "bb" || CFG.game === "cah";        // homepage: every game's stats. Blind Booker: its own. The others have their own Stats pages.
+const STATS_HERE = !CFG.game || CFG.game === "bb" || CFG.game === "cah" || CFG.game === "um";        // homepage: every game's stats. Blind Booker: its own. The others have their own Stats pages.
 let sheet = null, view = "ach";
 function tabs(){ return [...(STATS_HERE ? [["stats", "Stats"]] : []), ["ach", "Achievements"], ["eggs", "Easter Eggs"], ["unlocks", "Unlocks"]]; }
 function render(){
@@ -1407,8 +1593,298 @@ FX.mist = function(){
   if(!CALM) later(360, () => bodyFx("fx-hit", 360));
   later(4600, fxClear);
 };
+/* Sound that slides from one pitch to another (slurps, gulps, the eyes opening). */
+function sweep(f0, f1, dur, {at = 0, vol = .2, type = "sine"} = {}){
+  const c = ac(); if(!c) return;
+  const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + .05);
+}
+/* The Boogeyman (Nov 23, Pete: "see how crazy you can get"). The lights go red and a heartbeat starts. An alarm clock drops in,
+   ticks to midnight, rings, rears back and gets smashed into the screen: cracks, flash, and gears, springs, bells, hands and glass
+   everywhere. Then (Dec 1, Pete) a bunch of worms crawl across the screen, edge to edge, and the red fades.
+   The clock is chrome (his real one). Then his line (the egg's card).
+   Worms are drawn every frame: a chain of points that follows the head, with a wiggle, segment rings and a tapered tail.
+   Timeline (s): glow 0, clock 0.7, midnight 1.85, smash 2.72, worms 3.0 to about 6 (shortened Dec 1, Pete), fade to 6.4. */
+FX.boogey = function(){
+  const W = innerWidth, H = innerHeight, m = Math.min(W, H), r1 = n => n.toFixed(1);
+  const cx = W / 2, cy = H * .4, cs = Math.min(W * .56, H * .34, 280);                     // the clock: middle of the screen
+  // the clock
+  const ticks = Array.from({length: 12}, (_, i) => { const a = i * Math.PI / 6, q = i % 3 === 0, a1 = q ? 46 : 50;
+    return `<line x1="${r1(100 + Math.sin(a) * a1)}" y1="${r1(128 - Math.cos(a) * a1)}" x2="${r1(100 + Math.sin(a) * 56)}" y2="${r1(128 - Math.cos(a) * 56)}" stroke="#1A1A1A" stroke-width="${q ? 4 : 2}"/>`; }).join("");
+  const nums = Array.from({length: 12}, (_, i) => { const a = (i + 1) * Math.PI / 6;
+    return `<text x="${r1(100 + Math.sin(a) * 39)}" y="${r1(128 - Math.cos(a) * 39 + 5)}">${i + 1}</text>`; }).join("");
+  const bell = (x, rot) => `<g transform="translate(${x} 54) rotate(${rot})"><line y1="4" y2="22" stroke="#262626" stroke-width="5"/>`
+    + `<path d="M-30 4A30 30 0 0 1 30 4Z" fill="url(#hohBgMetal)" stroke="#262626" stroke-width="3"/><circle cy="-28" r="5" fill="#8C8C8C" stroke="#262626" stroke-width="2"/></g>`;
+  const clock = `<div class="clock" style="left:${r1(cx)}px;top:${r1(cy)}px;width:${r1(cs)}px;height:${r1(cs * 1.15)}px"><svg viewBox="0 0 200 230">`
+    + `<defs><linearGradient id="hohBgMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F2F2"/><stop offset=".45" stop-color="#A9A9A9"/><stop offset="1" stop-color="#5C5C5C"/></linearGradient>`
+    + `<radialGradient id="hohBgCase" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#D6D6D6"/><stop offset=".7" stop-color="#8A8A8A"/><stop offset="1" stop-color="#3E3E3E"/></radialGradient></defs>`
+    + `<g class="ck"><line x1="62" y1="190" x2="46" y2="222" stroke="#1A1A1A" stroke-width="11" stroke-linecap="round"/><line x1="138" y1="190" x2="154" y2="222" stroke="#1A1A1A" stroke-width="11" stroke-linecap="round"/>`
+    + bell(48, -32) + bell(152, 32)
+    + `<g class="hammer"><line x1="100" y1="54" x2="100" y2="26" stroke="#262626" stroke-width="5"/><circle cx="100" cy="21" r="7" fill="url(#hohBgMetal)" stroke="#262626" stroke-width="2"/></g>`
+    + `<circle cx="100" cy="128" r="80" fill="url(#hohBgCase)" stroke="#2A2A2A" stroke-width="5"/><circle cx="100" cy="128" r="66" fill="#3A3A3A"/><circle cx="100" cy="128" r="61" fill="#FBFBF8"/>`
+    + ticks + `<g class="nums">${nums}</g>`
+    + `<g class="hand hr"><line x1="100" y1="128" x2="100" y2="94" stroke="#111" stroke-width="7" stroke-linecap="round"/></g>`
+    + `<g class="hand mn"><line x1="100" y1="128" x2="100" y2="76" stroke="#111" stroke-width="4.5" stroke-linecap="round"/></g>`
+    + `<g class="hand sc"><line x1="100" y1="140" x2="100" y2="72" stroke="#C1121F" stroke-width="2"/></g>`
+    + `<circle cx="100" cy="128" r="5" fill="#111"/><ellipse cx="76" cy="100" rx="30" ry="17" fill="#FFF" opacity=".22" transform="rotate(-32 76 100)"/></g></svg></div>`;
+  const stage = `<svg class="stage" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><g class="worms"></g><g class="cracks"></g></svg>`;
+  const L = fxLayerOn("fx-boogey" + (CALM ? " calm" : ""), `<i class="glow"></i>${stage}${clock}`);
+  const clockEl = L.querySelector(".clock");
+  // the heartbeat and the drone under everything
+  tone([[55, 1], [58, .6], [110, .22]], {vol: .16, decay: 6, type: "triangle"});
+  [.15, .42, 1.05, 1.32, 1.95, 2.22].forEach(at => noise(.13, {at, vol: .65, type: "lowpass", freq: 110}));
+  if(CALM){ later(3200, fxClear); return; }   // reduced motion: a still clock, no smash, no worms
+  // the clock: drops in, ticks to midnight, rings
+  noise(.18, {at: 1.12, vol: .5, type: "lowpass", freq: 260});
+  for(let k = 0; k < 5; k++) noise(.025, {at: 1.2 + k * .15, vol: .35, type: "highpass", freq: k % 2 ? 3300 : 4600});
+  later(1850, () => clockEl.classList.add("ring"));
+  for(let at = 1.85; at < 2.45; at += .045) tone([[2350, 1], [3520, .35]], {at, vol: .055, decay: .035, type: "square"});
+  later(2450, () => clockEl.classList.add("rear"));
+  later(2600, () => clockEl.classList.add("lunge"));
+  // the smash
+  later(2720, () => {
+    clockEl.remove(); bodyFx("fx-hit", 360);
+    L.insertAdjacentHTML("beforeend", `<i class="flash"></i>` + Array.from({length: 34}, (_, i) => {
+      const kind = i < 12 ? "shard" : i < 17 ? "gear" : i < 20 ? "spring" : i < 22 ? "bell" : i < 25 ? "hand" : i < 30 ? "chunk" : "screw";
+      const a = Math.random() * Math.PI * 2, d = m * (.25 + Math.random() * .4), s = {shard: 14 + Math.random() * 22, gear: 22 + Math.random() * 16, spring: 26, bell: cs * .3, hand: cs * .28, chunk: 18 + Math.random() * 18, screw: 8}[kind];
+      const x1 = Math.cos(a) * d, y1 = Math.sin(a) * d * .8 - m * .08, x2 = x1 * 1.35, y2 = y1 + H * (.8 + Math.random() * .4);
+      const svg = {
+        shard: () => `<polygon points="${[0, 1, 2].map(() => `${r1(Math.random() * 20)},${r1(Math.random() * 20)}`).join(" ")}" fill="rgba(220,236,255,.6)" stroke="rgba(255,255,255,.95)" stroke-width="1"/>`,
+        gear: () => `<polygon points="${Array.from({length: 20}, (_, j) => { const b = j * Math.PI / 10, rr = j % 2 ? 7.2 : 9.6; return `${r1(10 + Math.cos(b) * rr)},${r1(10 + Math.sin(b) * rr)}`; }).join(" ")}" fill="${i % 2 ? "#C9A227" : "#B8B8B8"}" stroke="#3A3A3A" stroke-width=".8"/><circle cx="10" cy="10" r="2.6" fill="#2A2A2A"/>`,
+        spring: () => `<polyline points="2,10 4,3 7,17 10,3 13,17 16,3 18,10" fill="none" stroke="#D8D8D8" stroke-width="1.6"/>`,
+        bell: () => `<path d="M1 14A9 9 0 0 1 19 14Z" fill="#B5B5B5" stroke="#262626" stroke-width="1"/>`,
+        hand: () => `<line x1="10" y1="1" x2="10" y2="19" stroke="${i === 24 ? "#C1121F" : "#111"}" stroke-width="${i === 22 ? 2.6 : 1.6}" stroke-linecap="round"/>`,
+        chunk: () => `<path d="M2 12A10 10 0 0 1 16 3L18 7A6 6 0 0 0 7 14Z" fill="#BDBDBD" stroke="#333" stroke-width=".8"/>`,
+        screw: () => `<circle cx="10" cy="10" r="8" fill="#8E8E8E" stroke="#333" stroke-width="2"/><line x1="4" y1="10" x2="16" y2="10" stroke="#333" stroke-width="2"/>`,
+      }[kind]();
+      return `<b class="frag" style="left:${r1(cx)}px;top:${r1(cy)}px;--s:${r1(s)}px;--x1:${r1(x1)}px;--y1:${r1(y1)}px;--x2:${r1(x2)}px;--y2:${r1(y2)}px;`
+        + `--r1:${Math.round((Math.random() * 2 - 1) * 300)}deg;--r2:${Math.round((Math.random() * 2 - 1) * 720)}deg;--d:${r1(1.2 + Math.random() * .5)}s"><svg viewBox="0 0 20 20">${svg}</svg></b>`;
+    }).join(""));
+    const lines = Array.from({length: 13}, (_, i) => {                                     // cracks from where it hit
+      let a = i / 13 * Math.PI * 2 + Math.random() * .3, x = cx, y = cy, len = m * (.3 + Math.random() * .6), p = `M${r1(x)} ${r1(y)}`;
+      for(let k = 0; k < 5; k++){ a += (Math.random() * 2 - 1) * .35; x += Math.cos(a) * len / 5; y += Math.sin(a) * len / 5; p += `L${r1(x)} ${r1(y)}`; }
+      return p; });
+    const ring = rr => Array.from({length: 13}, (_, i) => { const a = i / 13 * Math.PI * 2, q = rr * (.8 + Math.random() * .4); return `${i ? "L" : "M"}${r1(cx + Math.cos(a) * q)} ${r1(cy + Math.sin(a) * q)}`; }).join("") + "Z";
+    L.querySelector(".cracks").innerHTML = [...lines, ring(m * .06), ring(m * .15)].map(d => `<path class="sh" d="${d}" pathLength="1"/><path d="${d}" pathLength="1"/>`).join("");
+    noise(.55, {vol: .7, type: "lowpass", freq: 500}); noise(.4, {vol: .4, type: "highpass", freq: 4800});
+    for(let k = 0; k < 9; k++) tone([[3000 + Math.random() * 3500, 1]], {at: .05 + Math.random() * .7, vol: .045, decay: .25});   // glass and parts landing
+  });
+  // worms (Dec 1, Pete: no face, just a bunch of worms crossing the screen). Each one comes in off one edge and crawls off the
+  // opposite one, wiggling, staggered so they keep coming. Drawn every frame like before.
+  const N = 26, w0 = m * .034, seg = w0 * .55, NS = "http://www.w3.org/2000/svg", wormsG = L.querySelector(".worms");
+  const T_END = 6.3, off = p => p[0] < -80 || p[0] > W + 80 || p[1] < -80 || p[1] > H + 80;
+  const worms = Array.from({length: 16}, (_, i) => {
+    const side = ["l", "r", "b", "t"][i % 4], f = .1 + Math.random() * .8, f2 = .1 + Math.random() * .8;
+    const [sx, sy] = {b: [W * f, H + 40], t: [W * f, -40], l: [-40, H * f], r: [W + 40, H * f]}[side];
+    const [tx, ty] = {b: [W * f2, -200], t: [W * f2, H + 200], l: [W + 200, H * f2], r: [-200, H * f2]}[side];
+    const h = Math.atan2(ty - sy, tx - sx), w = w0 * (.8 + Math.random() * .45), g = document.createElementNS(NS, "g");
+    g.innerHTML = `<path class="t2" stroke-width="${r1(w * .55)}"/><path class="t1" stroke-width="${r1(w * .8)}"/><path class="bd" stroke-width="${r1(w)}"/>`
+      + `<path class="rg" stroke-width="${r1(w * .98)}" stroke-dasharray="${r1(w * .12)} ${r1(w * .42)}"/><path class="cl" stroke-width="${r1(w * 1.18)}"/>`
+      + `<path class="hl" stroke-width="${r1(w * .26)}" transform="translate(${r1(-w * .16)} ${r1(-w * .16)})"/>`;
+    wormsG.appendChild(g);
+    return {g, h, tx, ty, ph: Math.random() * 6, go: 3.0 + i * .075 + Math.random() * .08, sp: Math.hypot(W, H) / (1.2 + Math.random() * .4), st: "wait",
+      p: Array.from({length: N}, (_, k) => [sx - Math.cos(h) * seg * k, sy - Math.sin(h) * seg * k]), paths: [...g.children], seen: false};
+  });
+  const dPath = pts => { let d = `M${r1(pts[0][0])} ${r1(pts[0][1])}`;
+    for(let i = 1; i < pts.length - 1; i++) d += `Q${r1(pts[i][0])} ${r1(pts[i][1])} ${r1((pts[i][0] + pts[i + 1][0]) / 2)} ${r1((pts[i][1] + pts[i + 1][1]) / 2)}`;
+    const l = pts[pts.length - 1]; return d + `L${r1(l[0])} ${r1(l[1])}`; };
+  let t0 = 0, last = 0;
+  const frame = now => {
+    if(fxLayer !== L) return;                              // cleared (another egg, or done)
+    const tt = 3.0 + (now - t0) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
+    worms.forEach(wm => {
+      if(wm.st === "gone") return;
+      if(wm.st === "wait"){ if(tt < wm.go) return; wm.st = "crawl"; }
+      const hd = wm.p[0], want = Math.atan2(wm.ty - hd[1], wm.tx - hd[0]);
+      let diff = want - wm.h; while(diff > Math.PI) diff -= Math.PI * 2; while(diff < -Math.PI) diff += Math.PI * 2;
+      wm.h += Math.max(-2 * dt, Math.min(2 * dt, diff));
+      const dir = wm.h + Math.sin(tt * 8 + wm.ph) * .5;
+      hd[0] += Math.cos(dir) * wm.sp * dt; hd[1] += Math.sin(dir) * wm.sp * dt;
+      for(let k = 1; k < N; k++){ const a = wm.p[k - 1], b = wm.p[k], dx = b[0] - a[0], dy = b[1] - a[1], dd = Math.hypot(dx, dy) || 1;
+        if(dd > seg){ b[0] = a[0] + dx / dd * seg; b[1] = a[1] + dy / dd * seg; } }
+      if(!off(hd)) wm.seen = true;
+      if((wm.seen && wm.p.every(off)) || tt > T_END){ wm.st = "gone"; wm.g.remove(); return; }
+      const q = wm.p, [t2, t1, bd, rg, cl, hl] = wm.paths, body = dPath(q.slice(0, N - 4));
+      t2.setAttribute("d", dPath(q.slice(N - 5))); t1.setAttribute("d", dPath(q.slice(N - 8, N - 2)));
+      bd.setAttribute("d", body); rg.setAttribute("d", body); cl.setAttribute("d", dPath(q.slice(4, 9))); hl.setAttribute("d", dPath(q.slice(1, N - 7)));
+    });
+    if(tt < T_END) requestAnimationFrame(frame);
+  };
+  later(3000, () => { t0 = last = performance.now(); requestAnimationFrame(frame); });
+  for(let k = 0; k < 5; k++) noise(.35, {at: 3.1 + k * .5, vol: .07, type: "bandpass", freq: 500 + Math.random() * 400});   // wet squirming
+  later(6400, fxClear);
+};
 
-function runFx(name){ fxClear(); if(FX[name]) FX[name](); }
+/* Spirit Squad (Nov 26, Pete). Every member's guess: a 📣 flies in over the page and shouts his Spirit Squad name ("📣 NICKY!"),
+   over the top of everything, not in the egg card. All five: the shout, then green and white pom poms shaking up from the
+   bottom, 📣s popping in all over, green and white streamers falling, a crowd cheer. 📣 is drawn facing right on some devices
+   and left on others, so megaFlip() checks this device's emoji once and flips it so the name always comes out of the bell. */
+let bellFlip = null;
+function megaFlip(){
+  if(bellFlip !== null) return bellFlip;
+  bellFlip = false;
+  try{
+    const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d", {willReadFrequently: true});
+    g.font = "50px sans-serif"; g.textBaseline = "middle"; g.fillText("\u{1F4E3}", 4, 34);
+    const d = g.getImageData(0, 0, 64, 64).data, tall = x => { let n = 0; for(let y = 0; y < 64; y++) if(d[(y * 64 + x) * 4 + 3] > 40) n++; return n; };
+    let l = -1, r = -1; for(let x = 0; x < 64; x++) if(tall(x)){ if(l < 0) l = x; r = x; }
+    if(l >= 0 && r - l > 10) bellFlip = tall(l + Math.round((r - l) * .15)) > tall(r - Math.round((r - l) * .15));   // the bell is the tall end
+  }catch(e){}
+  return bellFlip;
+}
+const megaHTML = (cls = "") => `<span class="mega ${cls}"><i${megaFlip() ? ` class="flip"` : ""}>\u{1F4E3}</i></span>`;
+const shoutHTML = name => `<div class="sh">${megaHTML()}<b class="word">${esc(name)}!</b></div>`;
+function shoutSound(at = 0){
+  sweep(330, 460, .16, {at: at + .18, vol: .05, type: "square"}); sweep(470, 330, .24, {at: at + .36, vol: .05, type: "square"});   // "Nic-ky!" through a horn
+  noise(.5, {at: at + .2, vol: .16, type: "bandpass", freq: 1500});
+}
+FX.shout = function(name){
+  fxLayerOn("fx-shout", shoutHTML(name || "Spirit Squad")); shoutSound(); later(1900, fxClear);
+};
+const pomSVG = () => `<svg viewBox="0 0 100 135"><rect x="45" y="66" width="10" height="64" rx="4" fill="#0B5E2C"/>`
+  + Array.from({length: 58}, (_, i) => { const a = Math.random() * Math.PI * 2, L = 32 + Math.random() * 16, c = Math.random() * .6 - .3;
+      const x = 50 + Math.cos(a) * L, y = 48 + Math.sin(a) * L, qx = 50 + Math.cos(a + c) * L * .55, qy = 48 + Math.sin(a + c) * L * .55;
+      return `<path d="M50 48Q${qx.toFixed(1)} ${qy.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}" stroke="${["#FFFFFF", "#14A84B", "#0B7A35"][i % 3]}" stroke-width="${(2.6 + Math.random() * 2).toFixed(1)}" stroke-linecap="round" fill="none"/>`; }).join("")
+  + `</svg>`;
+FX.pompoms = function(name){
+  const W = innerWidth, H = innerHeight, m = Math.min(W, H), n = W > 700 ? 7 : 5, r1 = v => v.toFixed(1);
+  const poms = Array.from({length: n}, (_, i) => { const s = m * (.38 + Math.random() * .1);
+    return `<div class="pom" style="left:${r1((i + .5) / n * 100)}%;--s:${r1(s)}px;--d:${r1(1 + i % 2 * .12 + Math.random() * .2)}s"><div class="shk" style="--sd:${r1(.26 + Math.random() * .1)}s">${pomSVG()}</div></div>`; }).join("");
+  const toss = [.2, .8].map((x, k) => `<div class="pom toss" style="left:${x * 100}%;--s:${r1(m * .2)}px;--d:${r1(1.5 + k * .35)}s;--h:${r1(-H * (.55 + Math.random() * .2))}px;--r:${k ? -540 : 540}deg">${pomSVG()}</div>`).join("");
+  const megas = Array.from({length: 8}, (_, i) => `<span class="pop" style="left:${r1(8 + Math.random() * 84)}%;top:${r1(10 + Math.random() * 55)}%;--z:${r1(m * (.09 + Math.random() * .07))}px;`
+    + `--t:${Math.round(Math.random() * 50 - 25)}deg;--d:${r1(1.1 + i * .14)}s">${megaHTML()}</span>`).join("");
+  const strips = CALM ? "" : Array.from({length: 60}, (_, i) => `<i class="str" style="left:${r1(Math.random() * 100)}%;background:${i % 2 ? "#FFFFFF" : "#14A84B"};`
+    + `--d:${r1(1 + Math.random() * 1.2)}s;--f:${r1(1.8 + Math.random() * 1.4)}s;--x:${Math.round(Math.random() * 120 - 60)}px;--r:${Math.round(Math.random() * 1080 - 540)}deg"></i>`).join("");
+  fxLayerOn("fx-squad" + (CALM ? " calm" : ""), `<div class="fx-shout">${shoutHTML(name || "Spirit Squad")}</div>${strips}${megas}${poms}${toss}`);
+  shoutSound();
+  [1, 1.25, 1.6, 2, 2.4].forEach(at => noise(.7, {at, vol: .2, type: "bandpass", freq: 900 + Math.random() * 1600}));   // the crowd
+  sweep(1900, 2700, .22, {at: 1.15, vol: .06}); sweep(1900, 2800, .3, {at: 1.5, vol: .06});                          // whistles
+  for(let k = 0; k < 10; k++) noise(.06, {at: 1.05 + k * .3, vol: .22, type: "highpass", freq: 5200});                  // pom pom shakes
+  later(4800, fxClear);
+};
+
+/* Too Cool (Nov 27, Pete). Scotty 2 Hotty, Rikishi and Grandmaster Sexay as little emoji heads, left to right: Scotty's visor
+   (red) with his hair sticking up out of it, Rikishi's slicked-back bleached hair and shades, Sexay's black durag and goggles (Dec 1). The lights go down and three
+   spotlights clunk on one at a time, left to right, with all three standing still. Then the lighting switches to a dance floor
+   (the room changes color on every beat, beams sweep, dots drift) and all three do the same routine in sync, no music
+   (Dec 1): bob and lean, hop and spin, slide, raise the roof, drop, pose. The card waits for the pose (SETS cardDelay).
+   Drawn shapes, not emoji characters, so they look the same on every device. */
+const TC_INK = "#2B1B12";
+const tcHand = (skin, flip) => `<svg viewBox="0 0 40 40"${flip ? ` style="transform:scaleX(-1)"` : ""}><ellipse cx="11" cy="15" rx="6" ry="8" transform="rotate(-30 11 15)" fill="${skin}" stroke="${TC_INK}" stroke-width="3"/>`
+  + `<circle cx="22" cy="23" r="13" fill="${skin}" stroke="${TC_INK}" stroke-width="3"/><path d="M17 15q5 -2 10 0" stroke="${TC_INK}" stroke-width="2" fill="none" opacity=".35" stroke-linecap="round"/></svg>`;
+const TC_CREW = [
+  {name: "Scotty 2 Hotty", skin: "#F2C7A0", size: 1, head: `<svg viewBox="0 0 120 130">
+    <defs><clipPath id="tcS"><circle cx="60" cy="78" r="40"/></clipPath></defs>
+    <path d="M27 60L15 30L33 42L31 12L46 36L56 4L64 34L76 8L80 36L95 16L89 42L106 32L93 60Z" fill="#F5D347" stroke="${TC_INK}" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="60" cy="78" r="40" fill="#F2C7A0" stroke="${TC_INK}" stroke-width="3"/>
+    <g clip-path="url(#tcS)"><rect x="0" y="30" width="120" height="20" fill="#F5D347"/><rect x="0" y="49" width="120" height="13" fill="#D6262B"/>
+      <ellipse cx="60" cy="74" rx="30" ry="6" fill="#000" opacity=".12"/></g>
+    <path d="M20 49.5h80M20 61.5h80" stroke="${TC_INK}" stroke-width="3" clip-path="url(#tcS)"/>
+    <path d="M12 62Q60 50 108 62Q60 84 12 62Z" fill="#A8161B" stroke="${TC_INK}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M30 63Q60 57 90 63" stroke="#fff" stroke-width="2.5" fill="none" opacity=".45" stroke-linecap="round"/>
+    <circle cx="46" cy="84" r="4.5" fill="${TC_INK}"/><circle cx="74" cy="84" r="4.5" fill="${TC_INK}"/>
+    <path d="M47 101Q62 110 75 98" stroke="${TC_INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`},
+  {name: "Rikishi", skin: "#A0643A", size: 1.12, head: `<svg viewBox="0 0 120 130">
+    <defs><clipPath id="tcR"><ellipse cx="60" cy="82" rx="45" ry="42"/></clipPath></defs>
+    <ellipse cx="60" cy="82" rx="45" ry="42" fill="#A0643A" stroke="${TC_INK}" stroke-width="3"/>
+    <path d="M0 0H120V68Q104 52 60 52Q16 52 0 68Z" fill="#F4E7A8" clip-path="url(#tcR)"/>
+    <g stroke="#C9B25E" stroke-width="2.5" fill="none" stroke-linecap="round" clip-path="url(#tcR)"><path d="M36 56Q40 46 52 41"/><path d="M50 53Q53 46 60 41"/><path d="M70 53Q67 46 60 41"/><path d="M84 56Q80 46 68 41"/><path d="M24 62Q28 50 40 44"/><path d="M96 62Q92 50 80 44"/></g>
+    <path d="M30 47Q46 41 58 42" stroke="#fff" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/>
+    <ellipse cx="60" cy="82" rx="45" ry="42" fill="none" stroke="${TC_INK}" stroke-width="3"/>
+    <path d="M17 66Q32 52 60 52Q88 52 103 66" stroke="${TC_INK}" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M17 78L24 74M103 78L96 74" stroke="${TC_INK}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M23 74Q40 68 57 72L57 77Q55 90 40 90Q25 90 23 78Z" fill="#141414" stroke="${TC_INK}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M97 74Q80 68 63 72L63 77Q65 90 80 90Q95 90 97 78Z" fill="#141414" stroke="${TC_INK}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M56 73Q60 70 64 73" stroke="${TC_INK}" stroke-width="4" fill="none"/>
+    <path d="M30 77l9 -3M70 77l9 -3" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/>
+    <path d="M40 101Q60 121 80 101Q60 108 40 101Z" fill="#fff" stroke="${TC_INK}" stroke-width="3" stroke-linejoin="round"/></svg>`},
+  {name: "Grandmaster Sexay", skin: "#EFC09A", size: 1, head: `<svg viewBox="0 0 120 130">
+    <defs><clipPath id="tcX"><circle cx="60" cy="78" r="40"/></clipPath></defs>
+    <path d="M90 56Q104 72 100 92Q98 104 108 114L100 116Q88 104 92 90Q95 74 84 62Z" fill="#151515" stroke="${TC_INK}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M96 58Q114 70 112 88Q111 98 118 106L111 109Q102 98 104 86Q105 72 92 64Z" fill="#151515" stroke="${TC_INK}" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="60" cy="78" r="40" fill="#EFC09A" stroke="${TC_INK}" stroke-width="3"/>
+    <path d="M0 0H120V70Q104 58 60 58Q16 58 0 70Z" fill="#151515" clip-path="url(#tcX)"/>
+    <path d="M60 39Q57 48 60 58" stroke="#3A3A3A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M34 50Q44 43 54 43" stroke="#fff" stroke-width="3" fill="none" opacity=".3" stroke-linecap="round"/>
+    <path d="M21 66Q36 58 60 58Q84 58 99 66" stroke="${TC_INK}" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="60" cy="78" r="40" fill="none" stroke="${TC_INK}" stroke-width="3"/>
+    <rect x="0" y="72" width="120" height="10" fill="#333" clip-path="url(#tcX)"/>
+    <circle cx="43" cy="77" r="4.5" fill="${TC_INK}"/><circle cx="77" cy="77" r="4.5" fill="${TC_INK}"/>
+    <circle cx="43" cy="77" r="14" fill="#8FD8FF" fill-opacity=".45" stroke="#F28C1C" stroke-width="6"/>
+    <circle cx="77" cy="77" r="14" fill="#8FD8FF" fill-opacity=".45" stroke="#F28C1C" stroke-width="6"/>
+    <circle cx="43" cy="77" r="17.5" fill="none" stroke="${TC_INK}" stroke-width="2"/><circle cx="77" cy="77" r="17.5" fill="none" stroke="${TC_INK}" stroke-width="2"/>
+    <path d="M57 75h6" stroke="#F28C1C" stroke-width="5"/>
+    <path d="M35 71a10 10 0 0 1 9 -4M69 71a10 10 0 0 1 9 -4" stroke="#fff" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/>
+    <path d="M44 100Q60 114 76 100" stroke="${TC_INK}" stroke-width="3.5" fill="#fff" stroke-linejoin="round"/></svg>`},
+];
+/* The routine, in beats from the lights switching. Each pose: [beat, x, y, lean, spin, squashX, squashY, left hand x, y, turn,
+   right hand x, y, turn]. Positions are in head widths, from the middle of the head. A pose on a whole beat is a hit (moves
+   leave it fast); half beats are the bounce back up between hits. Before the switch they stand in the CSS pose. */
+const TC_ROUTINE = (() => {
+  const L0 = [-.46, .4, 0], R0 = [.46, .4, 0], up = (b, x = 0, L = L0, R = R0, ry = 0) => [b, x, -.03, 0, ry, 1, 1, ...L, ...R];
+  const lean = (b, d) => [b, .05 * d, .06, 7 * d, 0, 1.04, .95, ...(d > 0 ? [-.52, .48, 0, .58, -.02, -25] : [-.58, -.02, 25, .52, .48, 0])];
+  return [
+    lean(0, 1), up(.5), lean(1, -1), up(1.5), lean(2, 1), up(2.5), lean(3, -1),
+    [3.5, 0, .1, 0, 0, 1.08, .88, -.56, .56, 0, .56, .56, 0],                          // crouch
+    [4, 0, -.38, 0, 0, .94, 1.08, -.52, -.3, 20, .52, -.3, -20],                        // hop
+    [4.5, 0, -.46, 0, 180, 1, 1, -.52, -.36, 20, .52, -.36, -20],                       // spin at the top
+    [5, 0, .08, 0, 360, 1.08, .9, -.62, .3, 0, .62, .3, 0],                             // land
+    up(5.5, 0, L0, R0, 360),
+    [6, .22, .05, 4, 360, 1.03, .96, -.3, .36, 0, .72, .16, -70],                        // slide right, point
+    up(6.5, .22, [-.34, .38, 0], [.62, .24, -40], 360),
+    [7, -.22, .05, -4, 360, 1.03, .96, -.72, .16, 70, .3, .36, 0],                       // slide left, point
+    up(7.5, -.22, [-.62, .24, 40], [.34, .38, 0], 360),
+    [8, 0, .07, 0, 360, 1.03, .95, -.4, -.5, 0, .4, -.5, 0],                            // raise the roof
+    up(8.5, 0, [-.4, -.26, 0], [.4, -.26, 0], 360),
+    [9, 0, .07, 0, 360, 1.03, .95, -.4, -.54, 0, .4, -.54, 0],
+    up(9.5, 0, [-.42, -.2, 0], [.42, -.2, 0], 360),
+    [10, 0, .2, 0, 360, 1.1, .82, -.72, .62, 0, .72, .62, 0],                           // drop
+    [10.5, 0, .18, 0, 360, 1.09, .84, -.7, .6, 0, .7, .6, 0],
+    [11, 0, -.06, -6, 360, 1, 1, -.56, .42, 20, .56, -.5, -30],                         // pose
+    [12.4, 0, -.06, -6, 360, 1, 1, -.56, .42, 20, .56, -.5, -30],
+  ];
+})();
+FX.toocool = function(){
+  const W = innerWidth, H = innerHeight, m = Math.min(W, H), B = .45, T0 = CALM ? 1.5 : 2, END = TC_ROUTINE[TC_ROUTINE.length - 1][0];
+  const s = Math.round(Math.min(W * .22, H * .22, 170)), cy = H * .56, r1 = v => v.toFixed(1);
+  const xs = [.5 - Math.min(.3, s * 1.32 / W), .5, .5 + Math.min(.3, s * 1.32 / W)];
+  const crew = TC_CREW.map((c, i) => { const z = Math.round(s * c.size);
+    return `<div class="dude" style="left:${r1(xs[i] * 100)}%;top:${Math.round(cy)}px;--s:${z}px;--on:${r1(.55 + i * .3)}s">`
+      + `<div class="mv"><i class="hand l">${tcHand(c.skin)}</i><i class="hand r">${tcHand(c.skin, true)}</i><div class="hd">${c.head}</div></div></div>`; }).join("");
+  const spots = xs.map((x, i) => `<i class="spot" style="left:${r1(x * 100)}%;--w:${Math.round(s * 1.9)}px;height:${Math.round(cy + s * .75)}px;--on:${r1(.55 + i * .3)}s"></i>`
+    + `<i class="pool" style="left:${r1(x * 100)}%;top:${Math.round(cy + s * .72)}px;--w:${Math.round(s * 1.8)}px;--on:${r1(.55 + i * .3)}s"></i>`).join("");
+  const beams = ["#FF2BD6", "#23E6FF", "#FFE53B", "#5CFF6A"].map((c, i) => `<i class="beam" style="left:${[10, 36, 64, 90][i]}%;--c:${c};--w:${Math.round(m * .5)}px;`
+    + `--d:${r1(-i * B * 1.1)}s;--a:${i % 2 ? -1 : 1}"></i>`).join("");
+  const dots = CALM ? "" : Array.from({length: 46}, () => `<b style="left:${r1(Math.random() * 130)}%;top:${r1(Math.random() * 100)}%;--z:${r1(3 + Math.random() * 6)}px;`
+    + `--c:${["#fff", "#FF7BE8", "#7BF2FF", "#FFF07B"][Math.floor(Math.random() * 4)]};--t:${r1(Math.random() * B * 2)}s"></b>`).join("");
+  const L = fxLayerOn("fx-toocool" + (CALM ? " calm" : ""), `<i class="dim"></i>${spots}<div class="party"><i class="room"></i>${beams}<div class="dots">${dots}</div>`
+    + `<i class="floor"></i></div>${crew}`);
+  L.style.setProperty("--b", B + "s");
+  // the lights go down, then a spotlight clunks on over each of them, left to right
+  noise(.3, {vol: .45, type: "lowpass", freq: 240}); sweep(110, 40, .35, {vol: .22});
+  [.55, .85, 1.15].forEach(at => { noise(.07, {at, vol: .3, type: "bandpass", freq: 1400}); noise(.22, {at, vol: .35, type: "lowpass", freq: 320}); });
+  later(T0 * 1000, () => L.classList.add("on"));                                         // the switch
+  const beats = CALM ? 3 : END - 1.4;                                                    // the pose
+  // no music (Dec 1, Pete: their real theme can't be used, so the dance runs to the crowd and the lights)
+  const hit = T0 + beats * B;
+  [0, .2, .45].forEach(d => noise(.9, {at: hit + d, vol: .16, type: "bandpass", freq: 800 + Math.random() * 900}));   // the crowd
+  if(!CALM) L.querySelectorAll(".dude").forEach(d => {                                  // the same routine, the same start: in sync
+    const z = parseFloat(d.style.getPropertyValue("--s")), mv = d.querySelector(".mv"), [hl, hr] = d.querySelectorAll(".hand"), dur = END * B * 1000;
+    // fill forwards only: still (the CSS pose) until the switch, then snap into the first hit
+    const opt = {duration: dur, delay: T0 * 1000, fill: "forwards"}, off = b => b / END, ease = b => b % 1 ? "ease-in" : "ease-out";
+    mv.animate(TC_ROUTINE.map(p => ({offset: off(p[0]), easing: ease(p[0]),
+      transform: `translate(${r1(p[1] * z)}px,${r1(p[2] * z)}px) rotate(${p[3]}deg) rotateY(${p[4]}deg) scale(${p[5]},${p[6]})`})), opt);
+    [[hl, 7], [hr, 10]].forEach(([h, j]) => h.animate(TC_ROUTINE.map(p => ({offset: off(p[0]), easing: ease(p[0]),
+      transform: `translate(${r1(p[j] * z)}px,${r1(p[j + 1] * z)}px) rotate(${p[j + 2]}deg)`})), opt));
+  });
+  const out = CALM ? 3000 : (T0 + END * B) * 1000 + 200;
+  later(out, () => L.classList.add("out"));
+  later(out + 600, fxClear);
+};
+
+function runFx(name){ fxClear(); const [k, arg] = String(name).split(":"); if(FX[k]) FX[k](arg); }   // "shout:Nicky" passes the name
 
 // Card line starting with ^: shows up after a pause, one |-separated piece at a time (Kennedy's slow second "Kennedy").
 const slowLine = s => `<p class="slow">${s.trim().split("|").map((x, i) => `<span style="animation-delay:${(1.6 + i * .75).toFixed(2)}s">${esc(x)}</span>`).join("")}</p>`;
@@ -1434,7 +1910,7 @@ function showEgg({id, theme, card, lead, title, img, size, fx, beats, talk, card
   if(theme){ tempEgg = theme; applyLook(); }
   if(fx) runFx(fx);
   const tok = ++eggToken;
-  if(cardDelay && (card || title || img)){ foundEgg(id); setTimeout(() => { if(tok === eggToken) showEgg({card, lead, title, img, size, beats, talk}); }, cardDelay); return; }
+  if(cardDelay && (card || title || img)){ if(id) foundEgg(id); setTimeout(() => { if(tok === eggToken) showEgg({card, lead, title, img, size, beats, talk}); }, cardDelay); return; }
   if(card || title || img){
     let n = 0;
     const b = $("#eggBanner");
@@ -1483,6 +1959,8 @@ const GUESS_EGGS = {
   "Road Dogg": {id:"roaddogg", talk:true, size:"mid", card:"OHHHHHH YOU DIDN'T KNOWWW??\nYOUR ASS BETTER CALLLLL SOMEBODYYYY"},   // his cadence, letter by letter (Nov 22, Pete)
   "Tajiri": {id:"mist", fx:"mist"},                     // green mist on the glass (Nov 22, Pete). One award for either of them
   "The Great Muta": {id:"mist", fx:"mist"},             // Title Run only: never in a Rumble
+  "The Boogeyman": {id:"boogeyman", fx:"boogey", talk:true, size:"mid", cardDelay: CALM ? 3000 : 5900,   // red glow, the clock, the worms (Nov 23, Pete; shorter Dec 1)
+    card:"I'm the Boogeyman...\nand I'm comin' to get ya!"},
   "Ted DiBiase": {id:"dibiase", theme:"dibiase", card:"Everybody has a price."},     // Sr. only: Ted DiBiase Jr. is his own roster entry
   "Road Warrior Hawk": {id:"lod", theme:"lod", card:"Oooooh, WHAT A RUSH!"},
   "Road Warrior Animal": {id:"lod", theme:"lod", card:"Oooooh, WHAT A RUSH!"},
@@ -1504,19 +1982,29 @@ const SETS = [
   {id: "nwo", label: "nWo", line: "nWo 4 Life", finale: "spray",  skinAt: 2300, members: ["Hulk Hogan", "Kevin Nash", "Razor Ramon", "X-Pac"]},   // Razor Ramon = Scott Hall
   {id: "nation", label: "Nation", line: "Nation of Domination", finale: null, skinAt: 600,     // Nov 22, Pete. Ron Simmons = Faarooq
    members: ["Ron Simmons", "The Rock", "D'Lo Brown", "The Godfather", "Mark Henry", "Owen Hart"]},
+  {id: "hart", label: "Hart Foundation", line: "Pink and Black Attack", finale: null, skinAt: 600,   // Nov 23, Pete. Owen counts for the Nation too
+   members: ["Bret Hart", "Owen Hart", "Jim Neidhart", "The British Bulldog", "Brian Pillman"]},
+  {id: "nexus", label: "Nexus", line: "The Nexus", finale: null, skinAt: 600,                          // Nov 23, Pete. Ryback = Skip Sheffield
+   members: ["Wade Barrett", "Justin Gabriel", "Heath Slater", "David Otunga", "Ryback", "Darren Young", "Michael Tarver"]},
+  {id: "spirit", label: "Spirit Squad", line: "Spirit Squad!", finale: "pompoms", skinAt: 2000,       // Nov 26, Pete. Each guess shouts his squad name
+   shout: {"Dolph Ziggler": "Nicky", "Kenny Dykstra": "Kenny", "Johnny": "Johnny", "Mitch": "Mitch", "Mikey": "Mikey"},
+   members: ["Dolph Ziggler", "Kenny Dykstra", "Johnny", "Mitch", "Mikey"]},
+  {id: "toocool", label: "Too Cool", line: "Too Cool!", finale: "toocool", cardDelay: CALM ? 3000 : 7700,   // Nov 27, Pete. The card waits for the dance
+   members: ["Scotty 2 Hotty", "Rikishi", "Grandmaster Sexay"]},
 ];
 const SET_KEY = "hoh-sets";
 const setsGet = () => { try{ return JSON.parse(localStorage.getItem(SET_KEY)) || {}; }catch(e){ return {}; } };
 const setsPut = v => { try{ localStorage.setItem(SET_KEY, JSON.stringify(v)); }catch(e){} };
-function setHits(name){                                   // -> {lines: [...], finales: [fx names], done: [egg ids]}
+function setHits(name){                                   // -> {lines: [...], finales: [fx names], done: [egg ids], shouts: [names]}
   const groups = SETS.filter(s => s.members.includes(name));
   if(!groups.length) return null;
-  const all = setsGet(), out = {lines: [], finales: [], done: []};
+  const all = setsGet(), out = {lines: [], finales: [], done: [], shouts: []};
   groups.forEach(s => {
     const got = all[s.id] = (all[s.id] || []).filter(n => s.members.includes(n));
     const fresh = !got.includes(name); if(fresh) got.push(name);
     out.lines.push(s.line, `~${s.label}: ${got.length} of ${s.members.length}`);
-    if(fresh && got.length === s.members.length){ if(s.finale) out.finales.push(s.finale); out.done.push(s.id); }
+    if(s.shout && s.shout[name]) out.shouts.push(s.shout[name]);
+    if(fresh && got.length === s.members.length){ if(s.finale) out.finales.push(s.finale); if(s.cardDelay) out.cardDelay = s.cardDelay; out.done.push(s.id); }
   });
   setsPut(all);
   return out;
@@ -1530,8 +2018,10 @@ function guessEgg(name, input){
   if(hit){
     opts.card = e && e.card ? [e.card, ...hit.lines.filter(l => l[0] === "~")].join("\n")   // personal egg first, then the count
                             : hit.lines.join("\n");                                            // otherwise "Suck it!" / "DX: 2 of 5"
-    if(hit.finales[0]) opts.fx = hit.finales[0];
+    if(hit.shouts[0] && !opts.fx) opts.fx = "shout:" + hit.shouts[0];                         // Spirit Squad: "📣 NICKY!" over the top
+    if(hit.finales[0]) opts.fx = hit.finales[0] + (hit.shouts[0] ? ":" + hit.shouts[0] : "");
     if(hit.finales[1]) setTimeout(() => runFx(hit.finales[1]), 3600);                          // X-Pac finishing both at once
+    if(hit.cardDelay) opts.cardDelay = Math.max(opts.cardDelay || 0, hit.cardDelay);         // Too Cool: the card waits for the dance
   }
   showEgg(opts);
   const fresh = hit ? hit.done.filter(id => !(window.HOSS && HOSS.eggsFound()[id])) : [];
@@ -1561,6 +2051,7 @@ const SITE_URL = D.site || "";
 // Name links (same wrestler, different billing) and extra search phrases live in data.json
 const ALIAS = D.alias || {};
 const EXTRA = D.extra || {};
+const NOTE = D.note || {};    // roster "note": "Mikey" shows "of the Spirit Squad" in the dropdown
 
 const $ = s => document.querySelector(s);
 const canon = n => ALIAS[n] || n;
@@ -1897,7 +2388,7 @@ function showOpts(){
   active = shown.findIndex(o => !used(o.name));
   list.innerHTML = shown.length
     ? shown.map((o,i) => {
-        const u = used(o.name), tag = u ? "Guessed" : o.via ? "aka " + o.via : "";
+        const u = used(o.name), tag = u ? "Guessed" : o.via ? "aka " + o.via : NOTE[o.name] || "";
         return `<li role="option" id="opt${i}" data-i="${i}" class="${u ? "used" : ""}" aria-disabled="${u}" aria-selected="${i === active}">${esc(o.name)}${tag ? `<small>${esc(tag)}</small>` : ""}</li>`;
       }).join("")
     : `<li class="none">No wrestler by that name</li>`;
